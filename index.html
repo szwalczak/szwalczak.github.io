@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolk · Szymon Walczak</title>
+<meta name="description" content="Tolk is a language model built from scratch in Go, with the standard library only.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tolk">
+<meta property="og:description" content="A language model built from scratch in Go, with the standard library only.">
+<meta property="og:url" content="https://szymonwalczak.dev/">
+<meta property="og:image" content="https://szymonwalczak.dev/icon.png">
+<style>
+  /* The studio's look: shadcn's zinc and the logo's blue, darkened to a
+     text color (#117aa2; the logo's own, #159bce, is 3.18), light only.
+     Every text reaches 4.5:1 on white: the foreground 19.9, the muted 7.7
+     and the blue 4.85. No font, script or tracker is loaded from anywhere. */
+  :root {
+    --background: #ffffff;
+    --foreground: #09090b;
+    --muted-foreground: #52525b;
+    --brand: #117aa2;
+  }
+  html {
+    font-family: system-ui, sans-serif;
+    color: var(--foreground);
+    background: var(--background);
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+  }
+  /* The wordmark, 4rem tall from a picture 128 pixels tall. */
+  h1 {
+    margin: 0 0 1.5rem;
+    line-height: 0;
+  }
+  h1 img {
+    width: auto;
+    height: 4rem;
+  }
+  p {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  footer {
+    margin-top: 2rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+  a {
+    color: var(--brand);
+    text-underline-offset: 0.2em;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="logo.png" alt="tolk" width="463" height="128"></h1>
+  <p>Tolk is a language model built from scratch in Go, with the standard library only: its
+    tensors, its transformer, its training on the CPU and the GPU, and its fine-tuning into a
+    chat model.</p>
+  <p>Szymon Walczak builds it with Claude, in the open <a href="https://github.com/szwalczak/tolk">on
+    GitHub</a>, and is writing a book about it, <cite>LLMs in Go. From scratch</cite>.</p>
+</main>
+<footer>Szymon Walczak</footer>
+</body>
+</html>
