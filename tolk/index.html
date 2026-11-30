@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolk · a language model from scratch in Go</title>
+<meta name="description" content="Tolk is a language model built from scratch in Go, with the standard library only: no PyTorch, no BLAS, no cgo.">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tolk">
+<meta property="og:description" content="A language model built from scratch in Go, with the standard library only.">
+<meta property="og:url" content="https://szymonwalczak.dev/tolk/">
+<meta property="og:image" content="https://szymonwalczak.dev/tolk/preview.png">
+</head>
+<body>
+<main>
+  <h1 class="wordmark"><img src="../logo.png" alt="Tolk" width="463" height="128"></h1>
+  <p>A language model built from scratch in Go, with the standard library only: no PyTorch, no
+    BLAS, no cgo, no Python.</p>
+  <p>Tolk is built to understand how language models work, so every piece is written here: the
+    tensors and the matrix product, a tokenizer, a transformer with a hand-written backward pass
+    for each layer, training on the CPU and on the GPU through Metal, and fine-tuning into a chat
+    model. Each layer's forward pass and gradient are derived on paper before they are written,
+    and every gradient is checked against finite differences.</p>
+  <p>No outside library checks the numbers. GPT-2's own weights, loaded into Tolk's code, give
+    the greedy text of Hugging Face's example and the score that lm-eval gives GPT-2 on
+    LAMBADA.</p>
+
+  <figure class="wide">
+    <img src="studio.png" alt="The training studio: a GPT's recipe on the left; its run and its losses charted on the right." width="2000" height="1451">
+    <figcaption>The training studio, a local page served by Go: a GPT of 208,320 parameters trained
+      on Shakespeare's characters, on the GPU, in 38 seconds.</figcaption>
+  </figure>
+
+  <h2>Run it</h2>
+  <p>It needs Go 1.27. The GPU path needs macOS on Apple silicon; the rest runs anywhere Go
+    does.</p>
+<pre><code>git clone https://github.com/szwalczak/tolk
+cd tolk
+go run ./cmd/fetch    <span class="note"># the data and GPT-2's weights, 2.7 GB</span>
+go test -short ./...  <span class="note"># the tests, without the experiments</span>
+go run ./cmd/studio   <span class="note"># the training studio, in the browser</span>
+go run ./cmd/sample -gpt2 -temp 0 -n 40 \
+  -prompt 'I enjoy walking with my cute dog'  <span class="note"># GPT-2 in our code</span></code></pre>
+
+  <h2>How it is made</h2>
+  <p>Claude, Anthropic's model, writes the code and derives the math behind it, in Claude Code.
+    <a href="../">Szymon Walczak</a> designs the plan, reviews each step and verifies its
+    results. Each step ends with something that runs: a test, a benchmark or a falling
+    loss.</p>
+
+  <h2>Where it stands</h2>
+  <ul class="phases">
+    <li class="done">Phases 0–12, done: tensors and a scalar autograd; a bigram model, an MLP and
+      a GPT, with BPE; training on TinyStories, in English and Polish; sampling with a KV cache;
+      GPT-2's weights; the GPU through Metal; RoPE, RMSNorm, SwiGLU and small scaling laws; GPT-2
+      fine-tuned into a chat model, and LoRA.</li>
+    <li class="next">Phase 12b, next: the GPU's work on NVIDIA cards under Windows, still
+      without cgo.</li>
+    <li>Phases 13–15: a conversation with the chat model, in the studio and in a panel of
+      macOS's menu bar, released as an app.</li>
+    <li>Phases 16–20: Little Tolk, a small Polish and English model trained from its own data
+      up.</li>
+    <li>Phase 21: a LaTeX editor in which Tolk completes and translates.</li>
+  </ul>
+  <p>The plan and each phase's status are in
+    <a href="https://github.com/szwalczak/tolk/blob/main/ROADMAP.md">the roadmap</a>.</p>
+
+  <h2>The book</h2>
+  <div class="book">
+    <img src="llms-in-go.jpg" alt="The cover of LLMs in Go. From scratch, by Szymon Walczak: a knotted rope on blue." width="400" height="600">
+    <div>
+      <p><cite>LLMs in Go. From scratch</cite> follows Tolk step by step: the math derived by
+        hand, the Go code that mirrors it, and an experiment you can run. It is published on
+        Leanpub chapter by chapter, while it is being written.</p>
+      <p><a class="button" href="https://leanpub.com/llmsingofromscratch">The book on
+        Leanpub</a></p>
+    </div>
+  </div>
+
+  <h2>Support</h2>
+  <p>Tolk is free and open, under the MIT license. Sponsorship pays for what it costs beyond
+    time: Claude, which writes the code; Apple's developer program, to sign the desktop app; the
+    domain; and later, GPU hours for a larger model.</p>
+  <p><a class="button" href="https://github.com/sponsors/szwalczak"><span class="heart"
+    aria-hidden="true">♡</span> Sponsor</a></p>
+
+  <h2>The name</h2>
+  <p>Tolk means "interpreter" in Dutch, Swedish, Danish and Norwegian, from a Slavic root
+    (<i>tъlkъ</i>, "interpretation"). In Ursula K. Le Guin's <cite>A Wizard of Earthsea</cite>,
+    it is the True Speech's word for a rock.</p>
+</main>
+<footer><a href="../">Szymon Walczak</a> · <a href="https://github.com/szwalczak/tolk">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/szymonwalczak/">LinkedIn</a></footer>
+</body>
+</html>
